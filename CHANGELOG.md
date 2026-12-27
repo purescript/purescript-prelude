@@ -10,6 +10,8 @@ New features:
 
 Bugfixes:
 
+- Fixed `Int` division returning an out-of-range value for `bottom / (-1)`; it now wraps around to `bottom` like the other `Int` operations (#319 by @zerafachris)
+
 Other improvements:
 
 ## [v6.0.3](https://github.com/purescript/purescript-prelude/releases/tag/v6.0.3) - 2026-10-17

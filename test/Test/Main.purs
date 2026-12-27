@@ -88,6 +88,11 @@ testIntDivMod = do
   go 2 (-3)
   go (-2) (-3)
 
+  -- Dividing the smallest `Int` by -1 overflows, so check that the result
+  -- wraps around instead of leaving the 32-bit range
+  assert "bottom / -1 should wrap around to bottom" $
+    (bottom :: Int) / (-1) == bottom
+
   where
   go a b = do
     let
