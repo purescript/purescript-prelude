@@ -7,7 +7,9 @@ export const intDegree = function (x) {
 export const intDiv = function (x) {
   return function (y) {
     if (y === 0) return 0;
-    return y > 0 ? Math.floor(x / y) : -Math.floor(x / -y);
+    // `bottom / -1` is one past the 32-bit range, so wrap it like the other
+    // `Int` operations (see `Data.Semiring` and `Data.Ring`).
+    return (y > 0 ? Math.floor(x / y) : -Math.floor(x / -y)) | 0;
   };
 };
 
